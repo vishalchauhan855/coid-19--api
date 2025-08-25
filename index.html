@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-light bg-light">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">Covid 19!</a>
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <form class="d-flex">
+        <input class="form-control me-2" id="searchItem" type="search" placeholder="Search" aria-label="Search">
+       
+      </form>
+    </div>
+  </div>
+</nav>
+
+  <table class="table mt-5 border">
+  <thead>
+    <tr>
+      <th scope="col">#</th>
+      <th scope="col">country</th>
+      <th scope="col">Total Cases</th>
+      <th scope="col">New</th>
+    </tr>
+  </thead>
+  <tbody id="coronaData">
+
+  </tbody>
+</table>
+  <button id="show_data" class="shadow btn btn-primary position-absolute top-30 mt-3 start-50 translate-middle">show data</button>
+  <script>
+var search=""
+document.querySelector('#searchItem').addEventListener('input',(e)=>{
+ search=e.target.value
+console.log(search)
+})
+document.querySelector('#show_data').addEventListener('click',async()=>{
+const url = 'https://covid-19-by-api-ninjas.p.rapidapi.com/v1/covid19?date=2022-01-01';
+    const options = {
+        method: 'GET',
+        headers: {
+            'x-rapidapi-key': 'ffd72410d0mshe2c7aa3381d87bdp1a2d6ajsnb856f4d73984',
+            'x-rapidapi-host': 'covid-19-by-api-ninjas.p.rapidapi.com'
+    }
+};
+
+try {
+	const response = await fetch(url, options);
+	const arr = await response.json();
+	console.log(arr[0]);
+  let output=""
+const searching = arr.filter((ele) => {
+  return ele.country.toLowerCase().includes(search.toLowerCase());
+});
+
+ searching.forEach((ele,index)=>{
+   output += `
+  <tr>
+    <th scope="row">${index+1}</th>
+    <td>${ele.country}</td>
+    <td>${ele.cases.total}</td>
+    <td>${ele.cases.new}</td>
+  </tr>
+`
+
+  })
+  document.querySelector('#coronaData').innerHTML=output
+} catch (error) {
+	console.error(error);
+}
+
+})
+
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+</body>
+</html>
